@@ -18,7 +18,7 @@
       overflow: hidden;
     }
 
-    /* Intro overlay */
+    /* Intro overlay - 5s total (3s delay + 2s fade) */
     .intro {
       position: fixed;
       inset: 0;
@@ -28,7 +28,7 @@
       justify-content: center;
       z-index: 100;
       opacity: 1;
-      transition: opacity 1.2s ease 3s;   /* fade after ~3s */
+      transition: opacity 2s ease 3s;   /* fade starts after 3s, takes 2s → total 5s */
       pointer-events: none;
     }
     .intro.hidden {
@@ -83,7 +83,7 @@
 </head>
 <body>
 
-  <!-- Intro fade-out -->
+  <!-- Intro fade-out after 5s total -->
   <div class="intro" id="intro">
     <h1>MOON<br>SUPER SMASH BROS<br>INFECTION AU</h1>
   </div>
@@ -93,20 +93,21 @@
     <h2>MOON</h2>
   </div>
 
-  <!-- Video player -->
+  <!-- Video: using youtube-nocookie embed domain + extra params to potentially evade basic blocks -->
   <div class="video-container">
     <iframe 
-      src="https://www.youtube.com/embed/P9FRL27XuJ0?autoplay=1&rel=0&modestbranding=1&showinfo=0&controls=1&fs=1&iv_load_policy=3" 
+      id="player"
+      src="https://www.youtube-nocookie.com/embed/P9FRL27XuJ0?autoplay=1&rel=0&modestbranding=1&showinfo=0&controls=1&fs=1&iv_load_policy=3&enablejsapi=1" 
       allow="autoplay; fullscreen; picture-in-picture; encrypted-media" 
       allowfullscreen>
     </iframe>
   </div>
 
   <script>
-    // Fade out intro after 4 seconds total (3s delay + 1s fade)
+    // Fade out intro after 5 seconds total
     setTimeout(() => {
       document.getElementById('intro').classList.add('hidden');
-    }, 4000);
+    }, 5000);
   </script>
 
 </body>
